@@ -19,8 +19,8 @@ use Splicewire\Beam\Write\ParticleWriter;
  *    in reading order: `text` runs and inline `reference` markers. The content model is a `Segment[]`
  *    UNION, NOT blockdoc (blockdoc is finalized-doc-only, zero streaming notion — DEMOTED to the optional
  *    rich-text render inside a completed text segment's `body`). The NEUTRAL BASE defines only `text` +
- *    `reference` markers; `tool_call`/`tool_result` are AI-participant schema EXTENSIONS (TH-08), ABSENT
- *    from this base and its generated schema. Folded into `payload`.
+ *    `reference` markers; a `tool_call`/`tool_result` is a {@see ToolSegment}, a `text` segment told apart by
+ *    `tool_kind` (ADR-0227 decision 4), so the generated schema's kinds are unchanged. Folded into `payload`.
  *
  *  - **Axis B — `references: Reference[]`** ({@see Reference}) — a general typed, KEYED collection of the
  *    whole message's OUT-OF-BAND associations: `citation` records today, any future injected kind, plus the

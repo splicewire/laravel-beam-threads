@@ -719,8 +719,8 @@ class Message extends Model
     /**
      * The DERIVED coalesced-text projection of the message (ADR-0174 §3 / PRD §2.4) — the single place that
      * flattens the ordered `Segment[]` to plain prose for search / preview / copy. Concatenates the `body`
-     * of every `text` segment IN ORDER; non-text segments (reference markers, and any AI tool_call/tool_result
-     * extension) contribute NO prose. This is an ACCESSOR — never a stored column, never a source of truth
+     * of every `text` segment IN ORDER; non-text segments (reference markers, and any tool_call/tool_result
+     * {@see \Splicewire\Beam\Threads\Data\ToolSegment}, whose body is empty) contribute NO prose. This is an ACCESSOR — never a stored column, never a source of truth
      * (the `Segment[]` payload is canonical).
      */
     protected function content(): Attribute
