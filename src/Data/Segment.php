@@ -15,9 +15,9 @@ use Splicewire\Beam\Threads\Enums\SegmentKind;
  * segment's `body`, never the content model itself). Streaming is a transport concern; the FINALISED array
  * is what the particle stores and migrate-on-read operates over.
  *
- * NEUTRAL-BASE kinds only ({@see SegmentKind}): `text` and `reference` (a positional citation-marker). The
- * AI kinds `tool_call` / `tool_result` are schema EXTENSIONS the AI participant contributes (TH-08) — they
- * are ABSENT from this neutral base and its schema.
+ * NEUTRAL-BASE kinds only ({@see SegmentKind}): `text` and `reference` (a positional citation-marker). A tool
+ * call or result is a {@see ToolSegment}: this class's `text` kind with an empty body plus `tool_*` fields
+ * (ADR-0227 decision 4 amends ADR-0174 §3).
  *
  * FIELD SHAPE (one flat shape across the base kinds, the discriminator carried by `kind`):
  *  - `kind` ({@see SegmentKind})           — the discriminator (`text` | `reference`).

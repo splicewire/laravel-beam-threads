@@ -14,10 +14,9 @@ namespace Splicewire\Beam\Threads\Enums;
  *                  The marker is the positional half; the record is the out-of-band half. Splitting them
  *                  fixes chat-core's "floating tagalong" double-model (two roles collapsed into one).
  *
- * DELIBERATELY ABSENT — `tool_call` / `tool_result`: these are AI-PARTICIPANT-contributed schema
- * EXTENSIONS (ADR-0174 §3, PRD §2.4). They are NOT in this neutral-base vocabulary and NOT in the neutral
- * base schema; the AI participant attaches them via the participant seam (TH-08). A frontend chat-core may
- * bundle the full union as a VIEW superset, but the backend neutral schema stays AI-free by construction.
+ * NOT A KIND — `tool_call` / `tool_result`: a tool step is a {@see \Splicewire\Beam\Threads\Data\ToolSegment},
+ * a `text` segment with an empty body told apart by its `tool_kind` field. Threads owns it (ADR-0227 decision 4
+ * amends ADR-0174 §3), and this vocabulary stays `text` + `reference`, so the stored shape needs no migration.
  *
  * The kind is a plain backed string enum (no `final`, house style) so a segment round-trips through the
  * JSON payload as its stable string token.

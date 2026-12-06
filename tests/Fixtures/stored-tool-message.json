@@ -1,0 +1,41 @@
+{
+    "content": [
+        {
+            "kind": "text",
+            "body": "Let me check.",
+            "ref_id": null,
+            "label": null
+        },
+        {
+            "tool_kind": "tool_call",
+            "tool_id": "call-1",
+            "tool_name": "search",
+            "tool_arguments": {
+                "query": "pricing"
+            },
+            "tool_result": null,
+            "kind": "text",
+            "body": "",
+            "ref_id": null,
+            "label": null
+        },
+        {
+            "tool_kind": "tool_result",
+            "tool_id": "call-1",
+            "tool_name": "search",
+            "tool_arguments": null,
+            "tool_result": "## Hit",
+            "kind": "text",
+            "body": "",
+            "ref_id": null,
+            "label": null
+        },
+        {
+            "kind": "text",
+            "body": "Done.",
+            "ref_id": null,
+            "label": null
+        }
+    ],
+    "references": []
+}
